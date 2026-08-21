@@ -1,8 +1,12 @@
-from datetime import datetime
 from pyproj import Transformer
 
 
 GRID_SIZE_M = 25
+
+# LMTAD 학습 데이터 생성 당시 사용한 기준 좌표
+TRAIN_X_MIN = 922715.6460828016
+TRAIN_Y_MIN = 1930202.4520962609
+
 
 transformer = Transformer.from_crs(
     "EPSG:4326",
@@ -20,10 +24,19 @@ def gps_to_grid_token(
         latitude,
     )
 
-    grid_x = int(x // GRID_SIZE_M)
-    grid_y = int(y // GRID_SIZE_M)
+    x_d = int(
+        (x - TRAIN_X_MIN) // GRID_SIZE_M
+    ) + 1
 
-    return f"gps_{grid_x}_{grid_y}"
+    y_d = int(
+        (y - TRAIN_Y_MIN) // GRID_SIZE_M
+    ) + 1
+
+    # 학습 코드 core_runner.py와 동일한 토큰 계산식
+    token = x_d + y_d
+
+    # vocab JSON의 키가 문자열이므로 문자열로 반환
+    return str(token)
 
 
 def records_to_gps_tokens(
@@ -35,7 +48,7 @@ def records_to_gps_tokens(
         key=lambda row: row.measured_at,
     )
 
-    tokens = []
+    tokens: list[str] = []
 
     for record in records:
         token = gps_to_grid_token(
@@ -43,7 +56,7 @@ def records_to_gps_tokens(
             longitude=record.longitude,
         )
 
-        # 연속 중복 제거
+        # 연속된 동일 위치는 한 번만 입력
         if not tokens or tokens[-1] != token:
             tokens.append(token)
 
