@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { API_BASE_URL } from '../api/api-config';
 import { CurrentRiskStatus, parseRiskStatus } from '@/features/risk/risk-api';
+=======
+const API_BASE_URL = 'https://ai-x-hackathon-backend.onrender.com';
+>>>>>>> c0a8ea2 (Backup local hackathon changes)
 
 export type AlertKind = 'danger' | 'warning' | 'info';
 export type AlertRecipientType = 'guardian' | 'subject' | 'institution_manager';

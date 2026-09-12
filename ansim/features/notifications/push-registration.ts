@@ -1,6 +1,11 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
+<<<<<<< HEAD
 import { API_BASE_URL } from '../api/api-config';
+=======
+
+const API_BASE_URL = 'https://ai-x-hackathon-backend.onrender.com';
+>>>>>>> c0a8ea2 (Backup local hackathon changes)
 
 export type PushUserType = 'guardian' | 'subject';
 
