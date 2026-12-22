@@ -15,6 +15,7 @@ def main():
         records = (
             db.query(Inference)
             .order_by(Inference.gps_id.desc())
+            .limit(50)
             .all()
         )
 
